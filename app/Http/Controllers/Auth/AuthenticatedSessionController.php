@@ -33,7 +33,21 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = $request->user();
+
+        if (! $user->aktif) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'email' => 'Akun tidak aktif.',
+            ]);
+        }
+
+        return redirect()->intended(
+            $user->isTu() ? route('tu.dashboard') : route('mahasiswa.dashboard')
+        );
     }
 
     /**

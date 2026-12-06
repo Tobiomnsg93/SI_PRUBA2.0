@@ -9,7 +9,7 @@ test('login screen can be rendered', function () {
 });
 
 test('users can authenticate using the login screen', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['role' => 'mahasiswa', 'aktif' => true]);
 
     $response = $this->post('/login', [
         'email' => $user->email,
@@ -17,7 +17,18 @@ test('users can authenticate using the login screen', function () {
     ]);
 
     $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect(route('mahasiswa.dashboard', absolute: false));
+});
+
+test('inactive users cannot authenticate', function () {
+    $user = User::factory()->create(['aktif' => false]);
+
+    $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'password',
+    ]);
+
+    $this->assertGuest();
 });
 
 test('users can not authenticate with invalid password', function () {

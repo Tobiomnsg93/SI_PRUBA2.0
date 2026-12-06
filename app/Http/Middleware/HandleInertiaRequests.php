@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Booking;
+use App\Models\BookingSurvey;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -29,11 +31,30 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $badges = [];
+        $user = $request->user();
+        if ($user?->isTu()) {
+            $badges = [
+                'tuApplications' => Booking::where('status', 'menunggu')->count(),
+                'tuSurveys' => BookingSurvey::where('ditindaklanjuti', false)->count(),
+            ];
+        } elseif ($user?->isMahasiswa()) {
+            $badges = [
+                'studentBookings' => $user->bookings()->where('status', 'perlu_perbaikan')->count(),
+                'studentSurveys' => $user->bookings()
+                    ->where('jenis', 'barang')
+                    ->where('status', 'menunggu_survei')
+                    ->whereDoesntHave('survey')
+                    ->count(),
+            ];
+        }
+
         return [
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
             ],
+            'badges' => $badges,
         ];
     }
 }

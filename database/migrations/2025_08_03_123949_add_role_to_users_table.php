@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('user');
+            $table->string('nim')->nullable()->unique()->after('name');
+            $table->string('role', 20)->default('mahasiswa')->after('password');
+            $table->boolean('aktif')->default(true)->after('role');
         });
     }
 
@@ -21,7 +23,8 @@ return new class extends Migration
      */ public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('role');
+             $table->dropUnique(['nim']);
+             $table->dropColumn(['nim', 'role', 'aktif']);
         });
     }
 };

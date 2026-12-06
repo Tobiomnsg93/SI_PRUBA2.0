@@ -13,7 +13,7 @@ export default function Authenticated({
             <AppSidebar />
             <div className="flex flex-col flex-1 min-w-0 w-full min-h-screen">
                 <Header header={header} />
-                <main className="flex-1">{children}</main>
+                <main className="sipruba-ui flex-1">{children}</main>
                 <Footer />
             </div>
         </SidebarProvider>

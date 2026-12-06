@@ -1,11 +1,64 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 @import url('https://fonts.googleapis.com/css2?family=Kaisei+Opti&family=Kaisei+Tokumin&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  [data-sidebar="sidebar"] {
+    font-size: 15px;
+  }
+
+  .sipruba-ui {
+    font-size: 15px;
+  }
+
+  .sipruba-ui .text-xs {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+
+  .sipruba-ui .text-\[10px\],
+  .sipruba-ui .text-\[9px\],
+  .sipruba-ui .text-\[8px\] {
+    font-size: 0.75rem;
+    line-height: 1.15rem;
+  }
+
+  .sipruba-ui .text-sm {
+    font-size: 0.9375rem;
+    line-height: 1.35rem;
+  }
+
+  .sipruba-ui .text-xl {
+    font-size: 1.5rem;
+  }
+
+  .sipruba-ui input:not([type="checkbox"]):not([type="radio"]),
+  .sipruba-ui select,
+  .sipruba-ui textarea {
+    min-height: 42px;
+    font-size: 0.875rem;
+  }
+
+  .sipruba-ui textarea {
+    min-height: 112px;
+  }
+
+  .sipruba-ui button,
+  .sipruba-ui a {
+    font-size: inherit;
+  }
+
+  .sipruba-ui section,
+  .sipruba-ui article,
+  .sipruba-ui aside {
+    border-radius: 0.75rem;
+  }
+}
 
 
 

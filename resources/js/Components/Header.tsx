@@ -25,11 +25,11 @@ export default function Header({
 
     return (
         <header className="sticky top-0 z-20 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-            <div className="flex py-4 items-center justify-between px-4 sm:px-6">
+            <div className="flex py-5 items-center justify-between px-5 sm:px-8">
                 {/* Left section: Judul brand (tanpa icon burger) */}
                 <div className="flex items-center gap-3">
                     <Link href="/home" className="flex items-center gap-2">
-                        <span className="text-xl font-bold tracking-wider font-kaisei text-black">
+                        <span className="text-2xl font-bold tracking-wider font-kaisei text-black">
                             SIPRUBA
                         </span>
                     </Link>

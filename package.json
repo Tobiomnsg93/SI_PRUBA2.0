@@ -43,5 +43,9 @@
         "react-router-dom": "^7.8.0",
         "tailwind-merge": "^3.3.1",
         "tailwindcss-animate": "^1.0.7"
+    },
+    "allowScripts": {
+        "@tailwindcss/oxide@4.1.11": true,
+        "esbuild@0.25.8": true
     }
 }

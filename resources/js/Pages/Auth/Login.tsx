@@ -30,7 +30,7 @@ export default function Login({
 
     return (
         <GuestLayout>
-            <Head title="Log in" />
+            <Head title="Masuk" />
 
             {status && (
                 <div className="mb-4 text-sm font-medium text-green-600">
@@ -85,7 +85,7 @@ export default function Login({
                             }
                         />
                         <span className="text-sm text-gray-600 ms-2 font-ArchivoBlack">
-                            Remember me
+                            Ingat saya
                         </span>
                     </label>
                 </div>
@@ -96,7 +96,7 @@ export default function Login({
                             href={route("password.request")}
                             className="text-sm text-gray-600 underline rounded-md hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                         >
-                            Forgot your password?
+                            Lupa kata sandi?
                         </Link>
                     )}
 
@@ -104,7 +104,7 @@ export default function Login({
                         className="ms-4 font-ArchivoBlack"
                         disabled={processing}
                     >
-                        Log in
+                        Masuk
                     </PrimaryButton>
                 </div>
             </form>

@@ -3,7 +3,9 @@ export interface User {
     name: string;
     email: string;
     email_verified_at?: string;
-    role?: 'admin' | 'user' | string;
+    nim?: string;
+    aktif?: boolean;
+    role?: 'mahasiswa' | 'tu' | 'admin';
 }
 
 export type PageProps<
